@@ -1,9 +1,10 @@
 import type { NextConfig } from "next";
 
+const standalone = process.env.NEXT_BUILD_STANDALONE === "1";
+
 const nextConfig: NextConfig = {
-	output: "standalone",
-	cacheComponents: true,
-	partialPrefetching: true,
+	output: standalone ? "standalone" : "export",
+	images: { unoptimized: !standalone },
 	reactCompiler: true,
 	turbopack: {
 		rules: {

@@ -1,4 +1,33 @@
-# Deploy no OCI (Oracle Cloud)
+# Deploy no Cloudflare Pages
+
+1. Em **Workers & Pages**, crie um projeto **Pages** conectado ao repositório GitHub
+   `kauanallyson/kauanallyson.com.br`. Use as seguintes configurações de build.
+
+   | Configuração                     | Valor               |
+   | -------------------------------- | ------------------- |
+   | Branch de produção               | `main`              |
+   | Diretório raiz                   | Raiz do repositório |
+   | Comando de build                 | `npm run build`     |
+   | Diretório de saída               | `out`               |
+   | Variável de build `NODE_VERSION` | `26.13.1`           |
+
+2. Após a publicação, abra a URL `*.pages.dev` e teste `/`, `/sobre`, `/projetos`,
+   `/contato`, `/robots.txt` e `/sitemap.xml`. Confira as imagens e o botão de copiar
+   e-mail.
+3. Adicione `kauanallyson.com.br` e `www.kauanallyson.com.br` em **Custom domains**.
+   O domínio raiz precisa usar os nameservers da zona Cloudflare na mesma conta
+   do projeto Pages. Se precisar migrar a zona, copie os registros existentes,
+   incluindo os de e-mail, e guarde os registros web da VM para rollback.
+   Substitua os registros web conflitantes conforme indicado no painel.
+4. Confirme HTTPS e as rotas em ambos os domínios. Depois, desative
+   `DEPLOY_ENABLED` no GitHub para interromper o deploy por SSH. Mantenha a VM
+   disponível durante a validação. Se precisar voltar, restaure os registros web
+   anteriores e reative a variável.
+
+[Guia de Next.js estático](https://developers.cloudflare.com/pages/framework-guides/nextjs/deploy-a-static-nextjs-site/) ·
+[Domínios personalizados](https://developers.cloudflare.com/pages/configuration/custom-domains/)
+
+## Ambiente legado no OCI (Oracle Cloud)
 
 Stack: **A1 Flex (1 OCPU / 6 GB, ARM) · Ubuntu 26.04 LTS · Docker · Traefik (HTTPS Let's Encrypt)**.
 A imagem é construída no próprio servidor. Cada push na `main` roda o CI e, se passar,

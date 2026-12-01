@@ -21,5 +21,5 @@ npm run build
 
 ## Deploy
 
-Docker (`Dockerfile` + `compose.yaml` com Traefik/Let's Encrypt) em uma VM A1 da Oracle Cloud,
-atualizada pelo GitHub Actions a cada push na `main`. Passo a passo em [`deploy/README.md`](deploy/README.md).
+O build gera o site estático em `out/`. O Cloudflare Pages publica esse diretório
+a partir da branch `main`. Veja o [guia de publicação e migração](deploy/README.md).
